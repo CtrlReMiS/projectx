@@ -13,11 +13,12 @@ public class Shoot : MonoBehaviour
     }
 
     void ShootRay()
+{
+    Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+    RaycastHit hit;
+
+    if (Physics.Raycast(ray, out hit, range))
     {
-        RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, range))
-        {
-            Debug.Log("Colpito: " + hit.transform.name);
-        }
+        Debug.Log("Colpito: " + hit.transform.name);
     }
 }
